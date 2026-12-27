@@ -14,29 +14,29 @@ public class BetterScreensConfig extends Config {
 
     // 1.8 (and maybe 1.16 if you really care) only
     @Switch(
-        title = "Fixed Inventory Position",
-        description = "Stop potion effects from shifting your inventory to the right."
+        title = "betterscreens.config.inventory_position",
+        description = "betterscreens.config.inventory_position.description"
     )
     public boolean inventoryPosition = true;
 
     // all
     @Switch(
-        title = "Prevent Closing Screens",
-        description = "Prevent the server from closing certain screens (settings, pause menu, etc). May not work on all servers."
+        title = "betterscreens.config.prevent_closing_screens",
+        description = "betterscreens.config.prevent_closing_screens.description"
     )
     public boolean preventClosingScreens = false;
     // public boolean dontResetCursor = false;
 
     @Switch(
-        title = "Click Out of Containers",
-        description = "Click outside a container to close the menu."
+        title = "betterscreens.config.click_out_of_containers",
+        description = "betterscreens.config.click_out_of_containers.description"
     )
     public boolean clickOutOfContainers = false;
 
     @Dropdown(
-        title = "Inventory Scale",
-        description = "Change the scale of your inventory independent of your GUI scale.",
-        options = {"Off", "1 (Small)", "2 (Normal)", "3 (Large)", "4", "5 (Auto)"}
+        title = "betterscreens.config.inventory_scale",
+        description = "betterscreens.config.inventory_scale.description",
+        options = {"betterscreens.config.inventory_scale.option.off", "betterscreens.config.inventory_scale.option.1_small", "betterscreens.config.inventory_scale.option.2_normal", "betterscreens.config.inventory_scale.option.3_large", "4", "betterscreens.config.inventory_scale.option.5_auto"}
     )
     public int inventoryScale = 0;
 
@@ -45,14 +45,14 @@ public class BetterScreensConfig extends Config {
     }
 
     @Slider(
-        title = "Container Background Opacity (%)",
-        description = "Change the opacity of the dark background inside a container, or remove it completely. By default, this is 81.5%."
+        title = "betterscreens.config.container_background_opacity",
+        description = "betterscreens.config.container_background_opacity.description"
     )
     public float containerBackgroundOpacity = (208/255F) * 100F;
 
     @Slider(
-        title = "Container Opacity (%)",
-        description = "Change the opacity of supported containers.\nIncludes Chests & Survival Inventory."
+        title = "betterscreens.config.container_opacity",
+        description = "betterscreens.config.container_opacity.description"
     )
     public float containerOpacity = 100F;
 
