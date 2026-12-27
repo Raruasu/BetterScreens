@@ -11,6 +11,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.deftu.omnicore.api.client.chat.OmniClientChat;
 import dev.deftu.omnicore.api.client.commands.OmniClientCommands;
 import org.polyfrost.betterscreens.config.BetterScreensConfig;
+import org.polyfrost.oneconfig.api.platform.v1.Platform;
 import org.polyfrost.oneconfig.api.ui.v1.Notifications;
 
 //#if FORGE-LIKE
@@ -60,16 +61,16 @@ public class BetterScreens
                     .executes(c -> {
                         String argument = StringArgumentType.getString(c, "scale");
                         if (argument.equalsIgnoreCase("help")) {
-                            OmniClientChat.displayChatMessage("             &eInventory Scale");
-                            OmniClientChat.displayChatMessage("&7Usage: /invscale <scaling>");
-                            OmniClientChat.displayChatMessage("&7Scaling may be a number between 1-5, or");
+                            OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.title"));
+                            OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.usage"));
+                            OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.scaling"));
                             OmniClientChat.displayChatMessage("&7small/normal/large/auto");
-                            OmniClientChat.displayChatMessage("&7Use '/invscale off' to disable scaling.");
+                            OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.disable"));
                             return 0;
                         }
 
                         if (argument.equalsIgnoreCase("off") || argument.equalsIgnoreCase("none")) {
-                            Notifications.enqueue(Notifications.Type.Info, "Inventory Scale", "Disabled inventory scaling.");
+                            Notifications.enqueue(Notifications.Type.Info, Platform.i18n().translateString("betterscreens.config.inventory_scale"), Platform.i18n().translateString("betterscreens.command.invscale.disabled"));
                             config.inventoryScale = 0;
                             config.save();
                             return 0;
@@ -88,33 +89,33 @@ public class BetterScreens
                             try {
                                 scaling = Integer.parseInt(argument);
                             } catch (Exception e) {
-                                Notifications.enqueue(Notifications.Type.Info,"Inventory Scale", "Invalid scaling identifier. Use '/invscale help' for assistance.");
+                                Notifications.enqueue(Notifications.Type.Info, Platform.i18n().translateString("betterscreens.config.inventory_scale"), Platform.i18n().translateString("betterscreens.command.invscale.invalid_identifier"));
                                 return 0;
                             }
                         }
 
                         if (scaling < 1) {
-                            Notifications.enqueue(Notifications.Type.Info,"Inventory Scale", "Disabled inventory scaling.");
+                            Notifications.enqueue(Notifications.Type.Info, Platform.i18n().translateString("betterscreens.config.inventory_scale"), Platform.i18n().translateString("betterscreens.command.invscale.disabled"));
                             config.inventoryScale = 0;
                             config.save();
                             return 0;
                         } else if (scaling > 5) {
-                            Notifications.enqueue(Notifications.Type.Info,"Inventory Scale", "Invalid scaling. Must be between 1-5.");
+                            Notifications.enqueue(Notifications.Type.Info, Platform.i18n().translateString("betterscreens.config.inventory_scale"), Platform.i18n().translateString("betterscreens.command.invscale.invalid_scaling"));
                             return 0;
                         }
 
-                        Notifications.enqueue(Notifications.Type.Info,"Inventory Scale", "Set inventory scaling to " + scaling);
+                        Notifications.enqueue(Notifications.Type.Info, Platform.i18n().translateString("betterscreens.config.inventory_scale"), Platform.i18n().translateString("betterscreens.command.invscale.set", scaling));
                         config.inventoryScale = scaling;
                         config.save();
                         return 1;
                     })
                 )
                 .executes(c -> {
-                    OmniClientChat.displayChatMessage("             &eInventory Scale");
-                    OmniClientChat.displayChatMessage("&7Usage: /invscale <scaling>");
-                    OmniClientChat.displayChatMessage("&7Scaling may be a number between 1-5, or");
+                    OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.title"));
+                    OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.usage"));
+                    OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.scaling"));
                     OmniClientChat.displayChatMessage("&7small/normal/large/auto");
-                    OmniClientChat.displayChatMessage("&7Use '/invscale off' to disable scaling.");
+                    OmniClientChat.displayChatMessage(Platform.i18n().translateString("betterscreens.command.invscale.help.disable"));
                     return 1;
                 })
         );
